@@ -1,5 +1,6 @@
 package exercise;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import model.Post;
@@ -15,8 +16,15 @@ public class Filtering {
      * @return a new list of posts that does not contain deleted posts
      */
     public static List<Post> filterOutDeletedPosts(List<Post> posts) {
-        // TODO: Implement filtering logic here.
-        return posts;
+        List<Post> filtteroityPost = new ArrayList<>();
+
+        for (Post post : posts) {
+            if (post.deletedAt() == null) {
+                filtteroityPost.add(post);
+            }
+        }
+
+        return filtteroityPost;
     }
 
     /**
