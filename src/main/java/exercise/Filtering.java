@@ -36,6 +36,17 @@ public class Filtering {
      * @return a new list of posts that only contains posts written by the user
      */
     public static List<Post> filterPostsByUser(User user, List<Post> posts) {
-        return posts.subList(0, 10); // TODO: Implement manual filtering logic here.
+        // TODO: Implement manual filtering logic here.
+
+        List<Post> filtteroityPost = new ArrayList<>();
+
+        for (Post post : posts){
+            if (post.userId() == user.id()){
+                filtteroityPost.add(post);
+            }
+        }
+
+        return filtteroityPost;
+        
     }
 }
